@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLUBICLES F11 – Founding 10 Partner Program</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #111114;
+      --surface-2: #17171b;
+      --surface-3: #1e1e23;
+      --border: rgba(255,255,255,.07);
+      --border-hover: rgba(255,255,255,.14);
+      --text: #f0f0f2;
+      --muted: #888893;
+      --accent: #ff6400;
+      --accent-dim: rgba(255,100,0,.12);
+      --accent-border: rgba(255,100,0,.28);
+      --green: #22c55e;
+      --green-dim: rgba(34,197,94,.10);
+      --red: #ef4444;
+      --red-dim: rgba(239,68,68,.10);
+      --yellow: #f59e0b;
+      --yellow-dim: rgba(245,158,11,.10);
+      --r: 16px;
+      --r-lg: 22px;
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 15px;
+      min-height: 100vh;
+    }
+
+    /* ── STICKY NAV ── */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9,9,11,.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+    }
+    .topnav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      height: 52px;
+    }
+    .topnav-logo {
+      font-family: var(--font-display);
+      font-size: 15px;
+      color: var(--accent);
+      letter-spacing: .03em;
+      margin-right: auto;
+    }
+    .topnav-logo span { color: var(--muted); font-family: var(--font-body); font-size: 12px; margin-left: 8px; }
+    .nav-links { display: flex; gap: 0; }
+    .nav-link {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 0 14px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-bottom: 2px solid transparent;
+      transition: .18s;
+    }
+    .nav-link:hover { color: var(--text); border-bottom-color: var(--border-hover); }
+    .nav-link.active { color: var(--text); border-bottom-color: var(--accent); }
+    @media (max-width: 600px) { .nav-links { display: none; } }
+
+    /* ── WRAP ── */
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 44px 0 28px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #ffd4b3;
+      background: rgba(255,100,0,.10);
+      border: 1px solid rgba(255,100,0,.22);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 5vw, 52px);
+      line-height: 1.04;
+      letter-spacing: -.02em;
+      max-width: 820px;
+    }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero-sub {
+      color: var(--muted);
+      margin-top: 14px;
+      max-width: 640px;
+      font-size: 15px;
+    }
+
+    /* ── STAT ROW ── */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 28px;
+    }
+    @media (max-width: 720px) { .stat-row { grid-template-columns: repeat(2, 1fr); } }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,100,0,.05), transparent 60%);
+    }
+    .stat-card b {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .stat-card span { font-size: 12px; color: var(--muted); }
+
+    /* ── PILL STRIP ── */
+    .pill-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+    }
+    .pill {
+      font-size: 12px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: #ccccd0;
+    }
+
+    /* ── SECTION HEADINGS ── */
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 44px 0 16px;
+    }
+    .section-label h2 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      letter-spacing: -.01em;
+    }
+    .section-label-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .section-num {
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: .08em;
+      font-weight: 600;
+    }
+
+    /* ── AGREEMENT BLOCK ── */
+    .agreement-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+    }
+    .agreement-header {
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+    }
+    .agreement-header:hover { background: rgba(255,255,255,.02); }
+    .agreement-icon {
+      width: 36px; height: 36px; min-width: 36px;
+      border-radius: 10px;
+      background: var(--yellow-dim);
+      border: 1px solid rgba(245,158,11,.25);
+      display: grid; place-items: center;
+      font-size: 18px;
+    }
+    .agreement-title {
+      flex: 1;
+    }
+    .agreement-title h3 {
+      font-family: var(--font-display);
+      font-size: 16px;
+    }
+    .agreement-title p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .agreement-toggle {
+      font-size: 20px;
+      color: var(--muted);
+      transition: transform .25s;
+    }
+    .agreement-block.open .agreement-toggle { transform: rotate(90deg); }
+    .agreement-body {
+      display: none;
+      padding: 0 20px 20px;
+    }
+    .agreement-block.open .agreement-body { display: block; }
+
+    .agreement-scroll {
+      background: #0c0c0e;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 16px;
+      max-height: 320px;
+      overflow-y: auto;
+      font-size: 13px;
+      color: #a8a8b0;
+      line-height: 1.7;
+    }
+    .agreement-scroll::-webkit-scrollbar { width: 4px; }
+    .agreement-scroll::-webkit-scrollbar-thumb { background: var(--surface-3); border-radius: 4px; }
+
+    .agreement-scroll h4 {
+      font-family: var(--font-display);
+      font-size: 13px;
+      color: var(--text);
+      margin: 14px 0 6px;
+      letter-spacing: .02em;
+    }
+    .agreement-scroll h4:first-child { margin-top: 0; }
+    .agreement-scroll ul { padding-left: 16px; }
+    .agreement-scroll ul li { margin-bottom: 6px; }
+    .agreement-scroll .highlight {
+      color: #ffd4b3;
+      font-weight: 500;
+    }
+
+    /* ── SINGLE ACTION BUTTON ── */
+    .agreement-action-area {
+        margin-top: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 20px;
+        background: var(--surface-2);
+        border-radius: 12px;
+        border: 1px dashed var(--border);
+    }
+    
+    .confirm-btn {
+        width: 100%;
+        max-width: 300px;
+        height: 50px;
+        background: var(--accent);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 16px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        transition: all 0.2s ease;
+    }
+    
+    .confirm-btn:hover { background: #ff7a1a; transform: scale(1.02); }
+    .confirm-btn.active { background: var(--green); }
+    .confirm-btn .check-tick-large { display: none; font-size: 20px; }
+    .confirm-btn.active .check-tick-large { display: block; }
+    .confirm-btn.active .btn-text { display: none; }
+
+    .gate-status {
+      font-size: 13px;
+      color: var(--muted);
+      user-select: none;
+    }
+    .gate-status.unlocked { color: var(--green); font-weight: 600; }
+
+    /* ── PROGRESS BAR ── */
+    .progress-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 16px 20px;
+      margin-bottom: 14px;
+    }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .progress-label { font-size: 13px; color: var(--muted); }
+    .progress-count { font-family: var(--font-display); font-size: 14px; color: var(--accent); }
+    .progress-track {
+      height: 4px;
+      background: var(--surface-3);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 4px;
+      transition: width .4s ease;
+    }
+    .progress-steps {
+      display: flex;
+      gap: 6px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .ps-dot {
+      font-size: 11px;
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: .15s;
+    }
+    .ps-dot:hover { border-color: var(--border-hover); color: var(--text); }
+    .ps-dot.done { color: var(--green); border-color: rgba(34,197,94,.3); background: var(--green-dim); }
+    .ps-dot.active { color: var(--accent); border-color: var(--accent-border); background: var(--accent-dim); }
+
+    /* ── TIMELINE STEPS ── */
+    .timeline { display: grid; gap: 8px; }
+    .step {
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      background: var(--surface);
+      overflow: hidden;
+      transition: border-color .2s;
+    }
+    .step:hover { border-color: var(--border-hover); }
+    .step.open { border-color: rgba(255,100,0,.2); }
+
+    .step-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 18px;
+      cursor: pointer;
+    }
+    .step-num {
+      width: 32px; height: 32px; min-width: 32px;
+      border-radius: 50%;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      display: grid; place-items: center;
+      font-family: var(--font-display);
+      font-size: 13px;
+      color: var(--muted);
+      transition: .2s;
+    }
+    .step.open .step-num {
+      background: var(--accent-dim);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .step.done .step-num {
+      background: var(--green-dim);
+      border-color: rgba(34,197,94,.3);
+      color: var(--green);
+    }
+    .step-copy { flex: 1; }
+    .step-copy h3 {
+      font-family: var(--font-display);
+      font-size: 15px;
+      line-height: 1.25;
+    }
+    .step-copy p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .step-badge {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      margin-top: 3px;
+    }
+    .step-badge.green { color: var(--green); border-color: rgba(34,197,94,.3); background: var(--green-dim); }
+    .step-badge.orange { color: var(--accent); border-color: var(--accent-border); background: var(--accent-dim); }
+
+    .step-body {
+      display: none;
+      padding: 0 18px 18px 64px;
+      border-top: 1px solid var(--border);
+    }
+    .step.open .step-body { display: block; }
+    @media (max-width: 600px) { .step-body { padding-left: 18px; } }
+
+    .step-body-inner { padding-top: 16px; }
+    .step-body p { font-size: 14px; color: var(--muted); }
+    .notice {
+      border-left: 3px solid var(--accent);
+      background: var(--accent-dim);
+      padding: 12px 14px;
+      border-radius: 0 12px 12px 0;
+      color: #ffddc5;
+      font-size: 13.5px;
+      margin-top: 12px;
+    }
+    .notice.green {
+      border-left-color: var(--green);
+      background: var(--green-dim);
+      color: #a7f3c0;
+    }
+
+    .step-cta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      appearance: none;
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: .18s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn.primary { background: var(--accent); color: #fff; }
+    .btn.primary:hover { background: #ff7a1a; }
+    .btn.secondary { background: var(--surface-3); color: var(--text); border: 1px solid var(--border); }
+    .btn.ghost { background: transparent; color: var(--muted); border: 1px dashed var(--border); }
+    .btn.sm { padding: 8px 12px; font-size: 13px; border-radius: 10px; }
+    .btn:disabled { opacity: .38; cursor: not-allowed; pointer-events: none; }
+
+    /* ── FORM SECTION ── */
+    #application { margin-top: 8px; }
+    .form-gate {
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--r);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 14px;
+      color: #ffddc5;
+      margin-bottom: 16px;
+    }
+    .form-gate.hidden { display: none; }
+    .form-gate-icon { font-size: 22px; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.1fr .88fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 20px;
+    }
+
+    form { display: grid; gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 600px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    label {
+      display: grid;
+      gap: 7px;
+      font-size: 13px;
+      color: #c8c8cc;
+    }
+    .field-wrap { position: relative; }
+    input, select, textarea {
+      width: 100%;
+      background: #0c0c0f;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 11px 13px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: rgba(255,100,0,.45);
+      box-shadow: 0 0 0 3px rgba(255,100,0,.08);
+    }
+    input.valid { border-color: rgba(34,197,94,.4); }
+    input.invalid { border-color: rgba(239,68,68,.4); }
+    textarea { min-height: 90px; resize: vertical; }
+    .field-hint { font-size: 12px; color: var(--muted); }
+    .field-indicator {
+      font-size: 11px;
+      margin-top: 5px;
+      font-weight: 500;
+    }
+    .fi-ok { color: var(--green); }
+    .fi-warn { color: var(--yellow); }
+    .fi-bad { color: var(--red); }
+
+    /* ── CHIPS ── */
+    .chipset { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 13px;
+      font-family: var(--font-body);
+      user-select: none;
+      transition: .15s;
+    }
+    .chip:hover { border-color: var(--border-hover); }
+    .chip.active {
+      border-color: var(--accent-border);
+      background: var(--accent-dim);
+      color: #ffd4b3;
+    }
+
+    /* ── MAP LIST ── */
+    .map-list { display: grid; gap: 8px; }
+    .map-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: var(--surface-2);
+      cursor: pointer;
+      transition: .15s;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .map-item:hover { border-color: var(--border-hover); }
+    .map-item.active { border-color: var(--accent-border); background: var(--accent-dim); }
+    .map-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); min-width: 8px; transition: .15s; }
+    .map-item.active .map-dot { background: var(--accent); }
+    .map-item-info h4 { font-size: 14px; font-weight: 500; }
+    .map-item-info p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* ── SUMMARY PANEL ── */
+    .summary { display: grid; gap: 12px; position: sticky; top: 68px; }
+    @media (max-width: 860px) { .summary { position: static; } }
+    .summary-box {
+      background: linear-gradient(160deg, rgba(255,100,0,.06), rgba(255,255,255,.01));
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 18px;
+    }
+    .summary-box h3 {
+      font-family: var(--font-display);
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px dashed rgba(255,255,255,.06);
+      font-size: 13px;
+    }
+    .summary-line:last-child { border-bottom: 0; }
+    .summary-line span:first-child { color: var(--muted); }
+    .summary-line span:last-child { text-align: right; font-weight: 500; }
+    .hint { color: var(--muted); font-size: 13px; }
+
+    /* ── READINESS METER ── */
+    .readiness-meter {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .rm-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .rm-label { font-size: 12px; color: var(--muted); }
+    .rm-score { font-family: var(--font-display); font-size: 14px; color: var(--accent); }
+    .rm-track { height: 6px; background: var(--surface-3); border-radius: 6px; overflow: hidden; }
+    .rm-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #ff9a4a); border-radius: 6px; transition: width .4s; }
+
+    /* ── SHARE ROW ── */
+    .share-row { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    .share-btn {
+      flex: 1;
+      min-width: 100px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-family: var(--font-body);
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      transition: .15s;
+    }
+    .share-btn:hover { border-color: var(--border-hover); }
+    .share-btn.wa { border-color: rgba(37,211,102,.3); background: rgba(37,211,102,.08); color: #81e8a8; }
+    .share-btn.wa:hover { background: rgba(37,211,102,.14); }
+
+    /* ── FOOTER (Surgical Change: Black Text + Reordered) ── */
+    .foot {
+      border-top: 4px solid #ef4444;
+      margin-top: 60px;
+      padding: 28px 0 36px;
+      text-align: center;
+      background: #ffffff;
+      color: #000000;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    .foot-brand {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 800;
+      color: #000000;
+      letter-spacing: .04em;
+      margin-bottom: 2px;
+    }
+    .foot-gst {
+      font-family: monospace;
+      font-size: 12px;
+      color: #333333;
+      margin-bottom: 12px;
+      letter-spacing: .04em;
+    }
+    .foot-meta {
+      color: #000000;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .foot-meta a {
+      color: #000000;
+      text-decoration: none;
+      font-weight: 700;
+      transition: color .15s;
+    }
+    .foot-meta a:hover { color: #ef4444; }
+    .foot-divider {
+      display: inline-block;
+      margin: 0 10px;
+      color: #999;
+    }
+
+    /* ── FORM SECTION HEADS ── */
+    .form-section-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      letter-spacing: .03em;
+      color: var(--text);
+      padding: 10px 0 4px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 4px;
+    }
+    .form-section-icon { font-size: 16px; }
+    .req { color: var(--accent); font-size: 12px; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: fadeIn .35s ease forwards; }
+
+    /* ── UTILITY ── */
+    .hidden { display: none !important; }
+    .flex-gap { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .mt-8 { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
+    .mt-16 { margin-top: 16px; }
+  </style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="topnav-logo">CLUBICLES <span>F11 Founding 10</span></div>
+    <div class="nav-links">
+      <a href="#overview" class="nav-link active">Overview</a>
+      <a href="#whats-not-included" class="nav-link">Agreement</a>
+      <a href="#walkthrough" class="nav-link">Process</a>
+      <a href="#application" class="nav-link">Apply</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <section class="hero" id="overview">
+    <div class="hero-eyebrow">Bangalore only · First 10 spaces · Founding partners</div>
+    <h1>Silent 11-seat workspaces.<br><em>Owner-funded.</em> CLUBICLES-enabled.</h1>
+    <p class="hero-sub">A programme for serious space owners in Bangalore ready to launch a focused, founder-grade coworking location. Read what's real before you apply.</p>
+
+    <div class="stat-row">
+      <div class="stat-card">
+        <b>₹10,001</b>
+        <span>Mandatory application fee — adjusted to final payment</span>
+      </div>
+      <div class="stat-card">
+        <b>₹1,00,001</b>
+        <span>Consulting + digital presence fee from CLUBICLES</span>
+      </div>
+      <div class="stat-card">
+        <b>₹505</b>
+        <span>Standard day pass anchor price across all F11 spaces</span>
+      </div>
+      <div class="stat-card">
+        <b>Owner-funded</b>
+        <span>All physical setup, hardware, internet, operations</span>
+      </div>
+    </div>
+
+    <div class="pill-strip">
+      <div class="pill">600 sq ft minimum</div>
+      <div class="pill">11 chairs + tables</div>
+      <div class="pill">Silent workspace only</div>
+      <div class="pill">Bangalore only</div>
+      <div class="pill">First 10 spaces only</div>
+      <div class="pill">Founders · Coders · Introverts</div>
+    </div>
+  </section>
+
+  <section id="whats-not-included">
+    <div class="section-label">
+      <span class="section-num">01</span>
+      <h2>Before you apply — read this first</h2>
+      <div class="section-label-line"></div>
+    </div>
+
+    <div class="agreement-block" id="agreementBlock">
+      <div class="agreement-header" id="agreementToggle">
+        <div class="agreement-icon">📋</div>
+        <div class="agreement-title">
+          <h3>Agreement Exclusions & Responsibilities</h3>
+          <p>Read through the terms and click 'I UNDERSTAND' to unlock application</p>
+        </div>
+        <div class="agreement-toggle">›</div>
+      </div>
+
+      <div class="agreement-body">
+        <div class="agreement-scroll" id="agreementScroll">
+          <h4>This is a consulting and digital presence fee — not a setup fee</h4>
+          <p>The ₹1,00,001 paid to CLUBICLES covers: brand naming, onboarding structure, digital presence setup, portal activation, and one-day on-site activation support. <span class="highlight">It does not fund anything physical.</span></p>
+
+          <h4>What the owner is fully responsible for (not covered by the fee)</h4>
+          <ul>
+            <li>Furniture: 11 chairs, 11 individual work tables, storage, common area seating</li>
+            <li>Interiors: flooring, lighting, paint, acoustic treatment, layout execution</li>
+            <li>Electrical work: switchboards, power points per seat, UPS if required</li>
+            <li>Internet: high-speed broadband subscription, router setup, backup connection</li>
+            <li>HVAC: all air conditioning units, installation, and maintenance</li>
+            <li>Restroom: functional washroom that meets hygiene standard</li>
+            <li>Water: drinking water cooler or dispenser, plumbing</li>
+            <li>Security: physical security, CCTV if required, access control</li>
+            <li>Cleaning and maintenance: daily/weekly cleaning, consumables</li>
+            <li>Local permits and licences: shop act, commercial use clearance, fire NOC if applicable</li>
+            <li>Utility bills: electricity, internet, water — ongoing monthly costs</li>
+            <li>Local operations: daily opening/closing, user support, payment collection</li>
+            <li>SPOC availability: a designated single point of contact who is reachable during operating hours</li>
+          </ul>
+
+          <h4>Application fee adjustment</h4>
+          <p>The ₹10,001 application fee is a seriousness filter. <span class="highlight">If selected, this amount will be adjusted against the final payment of ₹1,00,001.</span> It is non-refundable regardless of approval outcome.</p>
+
+          <h4>No revenue guarantee</h4>
+          <p>CLUBICLES makes no guarantee of occupancy, revenue, or profitability. Digital presence improves discoverability — it does not guarantee bookings. The space owner bears full business risk.</p>
+        </div>
+
+        <div class="agreement-action-area">
+            <button class="confirm-btn" id="masterConfirm">
+                <span class="btn-text">I UNDERSTAND</span>
+                <span class="check-tick-large">✓ CONFIRMED</span>
+            </button>
+            <div class="gate-status" id="gateStatus">Review the terms above to enable the button</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="walkthrough">
+    <div class="section-label">
+      <span class="section-num">02</span>
+      <h2>How this works — stage by stage</h2>
+      <div class="section-label-line"></div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span class="progress-label">Your walkthrough progress</span>
+        <span class="progress-count" id="progressCount">0 of 6 steps reviewed</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width:0%"></div>
+      </div>
+      <div class="progress-steps" id="progressSteps">
+        <div class="ps-dot" data-step="0">Application</div>
+        <div class="ps-dot" data-step="1">Site Review</div>
+        <div class="ps-dot" data-step="2">Commercial</div>
+        <div class="ps-dot" data-step="3">Brand & Digital</div>
+        <div class="ps-dot" data-step="4">Activation</div>
+        <div class="ps-dot" data-step="5">Handover</div>
+      </div>
+    </div>
+
+    <div class="timeline" id="timeline">
+
+      <div class="step" data-step="0">
+        <div class="step-head">
+          <div class="step-num">1</div>
+          <div class="step-copy">
+            <h3>Application and seriousness filter</h3>
+            <p>Submit location details, space context, and pay the mandatory application fee.</p>
+          </div>
+          <div class="step-badge orange">₹10,001</div>
+        </div>
+        <div class="step-body">
+          <div class="step-body-inner">
+            <p>The ₹10,001 application fee stops casual enquiries. It starts a real evaluation. <strong>Payment does not mean automatic approval</strong>. If approved, this is adjusted against your final fee.</p>
+            <div class="notice">Non-refundable. Not a deposit. A filter for founders who are genuinely ready to commit.</div>
+            <div class="step-cta">
+              <button class="btn sm primary" onclick="advanceStep(0)">Got it, continue →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step" data-step="1">
+        <div class="step-head">
+          <div class="step-num">2</div>
+          <div class="step-copy">
+            <h3>Site review and F11 fit check</h3>
+            <p>CLUBICLES reviews whether the property can physically support the F11 format.</p>
+          </div>
+          <div class="step-badge">Approval required</div>
+        </div>
+        <div class="step-body">
+          <div class="step-body-inner">
+            <p>Minimum requirements: 600 sq ft usable area, 11-seat layout, silent work positioning, working restroom, AC, and broadband internet.</p>
+            <div class="notice green">Bad early spaces damage the brand and the programme. Quality over quantity.</div>
+            <div class="step-cta">
+              <button class="btn sm primary" onclick="advanceStep(1)">Got it, continue →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step" data-step="2">
+        <div class="step-head">
+          <div class="step-num">3</div>
+          <div class="step-copy">
+            <h3>Commercial closure and physical setup</h3>
+            <p>Once approved, the owner closes the CLUBICLES consulting package and prepares the site entirely at their own cost.</p>
+          </div>
+          <div class="step-badge orange">₹1,00,001</div>
+        </div>
+        <div class="step-body">
+          <div class="step-body-inner">
+            <p>This fee covers CLUBICLES' consulting, structure, digital presence, and activation support.</p>
+            <div class="notice">Furniture · Interiors · HVAC · Internet · Electrical · Operations — all owner-funded. No exceptions.</div>
+            <div class="step-cta">
+              <button class="btn sm primary" onclick="advanceStep(2)">Got it, continue →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step" data-step="3">
+        <div class="step-head">
+          <div class="step-num">4</div>
+          <div class="step-copy">
+            <h3>Brand naming, digital setup, and activation plan</h3>
+            <p>CLUBICLES finalises the location identity and plans activation day.</p>
+          </div>
+          <div class="step-badge">Naming + listing</div>
+        </div>
+        <div class="step-body">
+          <div class="step-body-inner">
+            <p>Naming format: CLUBICLES_[3-letter locality code][pincode]</p>
+            <div class="step-cta">
+              <button class="btn sm primary" onclick="advanceStep(3)">Got it, continue →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step" data-step="4">
+        <div class="step-head">
+          <div class="step-num">5</div>
+          <div class="step-copy">
+            <h3>On-site activation and testing</h3>
+            <p>Once the partner site is physically ready, CLUBICLES executes activation.</p>
+          </div>
+          <div class="step-badge">1-day on-site</div>
+        </div>
+        <div class="step-body">
+          <div class="step-body-inner">
+            <p>One-day activation = on-site execution after the owner has completed all physical readiness.</p>
+            <div class="notice">The owner must declare readiness before activation is scheduled.</div>
+            <div class="step-cta">
+              <button class="btn sm primary" onclick="advanceStep(4)">Got it, continue →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step" data-step="5">
+        <div class="step-head">
+          <div class="step-num">6</div>
+          <div class="step-copy">
+            <h3>Digital handover and partner-run operations</h3>
+            <p>Digital keys are handed over. The partner runs the location from this point forward.</p>
+          </div>
+          <div class="step-badge green">Owner SPOC</div>
+        </div>
+        <div class="step-body">
+          <div class="step-body-inner">
+            <p>The partner SPOC takes full control of daily operations. CLUBICLES remains the digital and brand layer only.</p>
+            <div class="notice green">Congratulations — you've completed the walkthrough. The application form is below.</div>
+            <div class="step-cta">
+              <a href="#application" class="btn sm primary">Go to application ↓</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="application">
+    <div class="section-label">
+      <span class="section-num">03</span>
+      <h2>Partner application form</h2>
+      <div class="section-label-line"></div>
+    </div>
+
+    <div class="form-gate" id="formGateBanner">
+      <div class="form-gate-icon">🔒</div>
+      <div>
+        <strong>Complete the agreement above first.</strong><br>
+        Click 'I UNDERSTAND' in Section 01 to unlock this form.
+      </div>
+    </div>
+
+    <div class="layout">
+      <div class="card">
+        <form id="partnerForm">
+          <fieldset style="border:0; padding:0; opacity:.4; pointer-events:none;" id="formFieldset">
+
+            <div class="form-section-head">
+              <span class="form-section-icon">👤</span>
+              <span>Personal Details</span>
+            </div>
+
+            <div class="grid-2">
+              <label>
+                SPOC Full Name <span class="req">*</span>
+                <input type="text" id="spocName" placeholder="e.g. Bharath Bholey" />
+              </label>
+              <label>
+                Space Owner / Entity Name
+                <input type="text" id="ownerName" placeholder="e.g. Devanahalli Workspaces LLP" />
+              </label>
+            </div>
+
+            <div class="grid-2">
+              <label>
+                Phone Number <span class="req">*</span>
+                <input type="tel" id="contact" placeholder="+91 98XXXXXXXX" />
+              </label>
+              <label>
+                Email Address <span class="req">*</span>
+                <input type="email" id="email" placeholder="spoc@example.com" />
+              </label>
+            </div>
+
+            <div class="grid-2">
+              <label>
+                ID Type
+                <select id="idType" onchange="toggleIdField()">
+                  <option value="">Select ID type</option>
+                  <option value="pan">Personal PAN</option>
+                  <option value="gst">Business GST Number</option>
+                </select>
+              </label>
+              <label id="idValueLabel" style="display:none;">
+                <span id="idValueLabelText">PAN / GST Number</span> <span class="req">*</span>
+                <input type="text" id="idValue" placeholder="AAAAA9999A" maxlength="15" style="text-transform:uppercase;" />
+                <div class="field-hint" id="idHint"></div>
+              </label>
+            </div>
+
+            <div class="form-section-head" style="margin-top:8px;">
+              <span class="form-section-icon">🏢</span>
+              <span>Space Details</span>
+            </div>
+
+            <div class="grid-2">
+              <label>
+                Locality / Area <span class="req">*</span>
+                <input type="text" id="locality" placeholder="e.g. Devanahalli" />
+              </label>
+              <label>
+                Pincode / DIGI PIN
+                <input type="text" id="pincode" placeholder="562110" maxlength="6" />
+              </label>
+            </div>
+
+            <div class="grid-2">
+              <label>
+                Total Usable Area (sq ft)
+                <div class="field-wrap">
+                  <input type="number" id="sqft" placeholder="600" min="0" />
+                </div>
+                <div class="field-indicator" id="sqftIndicator"></div>
+              </label>
+              <label>
+                Space Status
+                <select id="spaceStatus">
+                  <option value="">Select status</option>
+                  <option>Empty</option>
+                  <option>Occupied</option>
+                  <option>Furnished</option>
+                  <option>Apartment</option>
+                  <option>Commercial</option>
+                  <option>Under renovation</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="grid-2">
+              <label>
+                Property Type
+                <select id="propertyType">
+                  <option value="">Select type</option>
+                  <option>Independent commercial unit</option>
+                  <option>Office floor</option>
+                  <option>Retail plus mezzanine</option>
+                  <option>Apartment converted to workspace</option>
+                  <option>Mixed residential-commercial</option>
+                  <option>Other</option>
+                </select>
+              </label>
+              <label>
+                Estimated Launch Timeline
+                <select id="timeline">
+                  <option value="">Select timeline</option>
+                  <option>Ready now</option>
+                  <option>Within 2 weeks</option>
+                  <option>Within 30 days</option>
+                  <option>Within 60 days</option>
+                </select>
+              </label>
+            </div>
+
+            <div>
+              <label style="margin-bottom:8px;">Site Readiness <span class="field-hint" style="font-size:11px;">(tap all that apply)</span></label>
+              <div class="chipset" id="readinessSet">
+                <div class="chip" data-value="Restroom ready">Restroom ready</div>
+                <div class="chip" data-value="AC ready">AC ready</div>
+                <div class="chip" data-value="Internet live">Internet live</div>
+                <div class="chip" data-value="Water cooler ready">Water cooler</div>
+                <div class="chip" data-value="Tables in place">Tables in place</div>
+                <div class="chip" data-value="11 chairs available">11 chairs</div>
+              </div>
+
+              <div class="readiness-meter mt-12" id="readinessMeter">
+                <div class="rm-top">
+                  <span class="rm-label">Site readiness score</span>
+                  <span class="rm-score" id="rmScore">0 / 6</span>
+                </div>
+                <div class="rm-track"><div class="rm-fill" id="rmFill" style="width:0%"></div></div>
+              </div>
+            </div>
+
+            <div class="card" style="background:var(--surface-2);">
+              <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">CLICK here if you are location / Punch in the DIGI PIN if available</p>
+              <div class="map-list" id="mapList">
+                <div class="map-item" data-area="Devanahalli" data-pin="562110" data-type="Commercial" data-note="Airport corridor, future-oriented zone.">
+                  <div class="map-dot"></div>
+                  <div class="map-item-info">
+                    <h4>Devanahalli</h4>
+                    <p>Airport corridor · Future-oriented zone</p>
+                  </div>
+                </div>
+                <div class="map-item" data-area="HSR Layout" data-pin="560102" data-type="Commercial" data-note="Denser startup traffic.">
+                  <div class="map-dot"></div>
+                  <div class="map-item-info">
+                    <h4>HSR Layout</h4>
+                    <p>Dense startup cluster · Premium catchment</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex-gap">
+              <button type="button" class="btn primary" id="buildSummary">Generate summary</button>
+              <button type="reset" class="btn secondary" id="clearForm">Reset form</button>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+
+      <div class="summary">
+        <div class="summary-box">
+          <h3>Programme snapshot</h3>
+          <div class="summary-line"><span>Programme</span><span>CLUBICLES F11 – Founding 10</span></div>
+          <div class="summary-line"><span>Application fee</span><span>₹10,001 (Adjustable)</span></div>
+          <div class="summary-line"><span>Consulting + digital</span><span>₹1,00,001</span></div>
+          <div class="summary-line"><span>Physical setup</span><span>100% owner-funded</span></div>
+        </div>
+
+        <div class="summary-box" id="generatedSummary">
+          <h3>Your partner summary</h3>
+          <p class="hint">Confirm agreement and fill the form to generate summary.</p>
+        </div>
+
+        <div class="summary-box" id="shareBox" style="display:none;">
+          <h3>Share / save</h3>
+          <div class="share-row">
+            <button class="share-btn" id="copyBtn" onclick="copySummary()">📋 Copy</button>
+            <a class="share-btn wa" id="waBtn" href="#" target="_blank">💬 WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">
+    <div class="foot-brand">CLUBICLES LLP</div>
+    <div class="foot-gst">GST: 29AAVFC8030H1Z1</div>
+    <div class="foot-meta">
+      Contact: <a href="tel:+916292306090">+91 6292306090</a>
+      <span class="foot-divider">·</span>
+      <a href="mailto:bharath.bholey@clubicles.com">Bharath Bholey</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ── AGREEMENT HEADER TOGGLE (CORRECTED) ── */
+  const agreementBlock = document.getElementById('agreementBlock');
+  document.getElementById('agreementToggle').addEventListener('click', () => {
+    agreementBlock.classList.toggle('open');
+  });
+
+  /* ── AGREEMENT ACTION & FORM UNLOCK ── */
+  const masterBtn = document.getElementById('masterConfirm');
+  const gateText = document.getElementById('gateStatus');
+  const formFieldset = document.getElementById('formFieldset');
+  const formGateBanner = document.getElementById('formGateBanner');
+
+  masterBtn.addEventListener('click', () => {
+    masterBtn.classList.toggle('active');
+    const isConfirmed = masterBtn.classList.contains('active');
+    
+    if (isConfirmed) {
+        gateText.textContent = "✓ Application Unlocked";
+        gateText.className = "gate-status unlocked";
+        formFieldset.style.opacity = '1';
+        formFieldset.style.pointerEvents = 'all';
+        formGateBanner.classList.add('hidden');
+    } else {
+        gateText.textContent = "Review the terms above to enable the button";
+        gateText.className = "gate-status";
+        formFieldset.style.opacity = '.4';
+        formFieldset.style.pointerEvents = 'none';
+        formGateBanner.classList.remove('hidden');
+    }
+  });
+
+  /* ── ID TYPE TOGGLE ── */
+  function toggleIdField() {
+    const type = document.getElementById('idType').value;
+    const label = document.getElementById('idValueLabel');
+    const labelText = document.getElementById('idValueLabelText');
+    const hint = document.getElementById('idHint');
+    const input = document.getElementById('idValue');
+    if (!type) { label.style.display = 'none'; return; }
+    label.style.display = '';
+    if (type === 'pan') {
+      labelText.textContent = 'Personal PAN';
+      input.placeholder = 'ABCDE1234F';
+      input.maxLength = 10;
+      hint.textContent = '10-character PAN — e.g. ABCDE1234F';
+    } else {
+      labelText.textContent = 'Business GST Number';
+      input.placeholder = '29AAVFC8030H1Z1';
+      input.maxLength = 15;
+      hint.textContent = '15-character GSTIN — e.g. 29AAVFC8030H1Z1';
+    }
+  }
+
+  /* ── PROGRESS BAR & TIMELINE ── */
+  const stepsEls = document.querySelectorAll('.step');
+  const openedSteps = new Set();
+
+  function updateProgress() {
+    const total = stepsEls.length;
+    const done = openedSteps.size;
+    document.getElementById('progressCount').textContent = `${done} of ${total} steps reviewed`;
+    document.getElementById('progressFill').style.width = `${(done / total) * 100}%`;
+    document.querySelectorAll('.ps-dot').forEach(dot => {
+      const i = parseInt(dot.dataset.step);
+      dot.className = 'ps-dot' + (openedSteps.has(i) ? ' done' : '');
+    });
+  }
+
+  stepsEls.forEach((step, i) => {
+    step.querySelector('.step-head').addEventListener('click', () => {
+      const wasOpen = step.classList.contains('open');
+      stepsEls.forEach(s => s.classList.remove('open'));
+      if (!wasOpen) {
+        step.classList.add('open');
+        openedSteps.add(i);
+      }
+      updateProgress();
+    });
+  });
+
+  document.querySelectorAll('.ps-dot').forEach(dot => {
+    dot.addEventListener('click', () => {
+      const i = parseInt(dot.dataset.step);
+      stepsEls.forEach(s => s.classList.remove('open'));
+      stepsEls[i].classList.add('open');
+      stepsEls[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      openedSteps.add(i);
+      updateProgress();
+    });
+  });
+
+  stepsEls[0].classList.add('open');
+  openedSteps.add(0);
+  updateProgress();
+
+  function advanceStep(current) {
+    openedSteps.add(current);
+    stepsEls.forEach(s => s.classList.remove('open'));
+    if (current + 1 < stepsEls.length) {
+      stepsEls[current + 1].classList.add('open');
+      stepsEls[current + 1].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    updateProgress();
+  }
+
+  /* ── CHIPS & READINESS ── */
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      chip.classList.toggle('active');
+      updateReadinessMeter();
+    });
+  });
+
+  function updateReadinessMeter() {
+    const active = document.querySelectorAll('.chip.active').length;
+    const total = document.querySelectorAll('.chip').length;
+    document.getElementById('rmScore').textContent = `${active} / ${total}`;
+    document.getElementById('rmFill').style.width = `${(active / total) * 100}%`;
+  }
+
+  /* ── SQ FT INDICATOR ── */
+  document.getElementById('sqft').addEventListener('input', function() {
+    const v = parseInt(this.value);
+    const ind = document.getElementById('sqftIndicator');
+    if (!v) { ind.textContent = ''; return; }
+    if (v < 600) {
+      ind.className = 'field-indicator fi-bad';
+      ind.textContent = `✗ ${v} sq ft — below 600 sq ft minimum`;
+    } else {
+      ind.className = 'field-indicator fi-ok';
+      ind.textContent = `✓ ${v} sq ft — suitable area`;
+    }
+  });
+
+  /* ── MAP ITEMS & QUICK-FILL ── */
+  document.querySelectorAll('.map-item').forEach(item => {
+    item.addEventListener('click', () => {
+      document.querySelectorAll('.map-item').forEach(i => i.classList.remove('active'));
+      item.classList.add('active');
+      document.getElementById('locality').value = item.dataset.area;
+      document.getElementById('pincode').value = item.dataset.pin;
+      document.getElementById('spaceStatus').value = item.dataset.type;
+    });
+  });
+
+  /* ── SUMMARY GENERATION ── */
+  let lastSummaryText = '';
+
+  document.getElementById('buildSummary').addEventListener('click', () => {
+    const owner = document.getElementById('ownerName').value.trim() || 'Not entered';
+    const spoc = document.getElementById('spocName').value.trim() || 'Not entered';
+    const contact = document.getElementById('contact').value.trim() || 'Not entered';
+    const email = document.getElementById('email').value.trim() || 'Not entered';
+    const locality = document.getElementById('locality').value.trim() || 'Not entered';
+    const pin = document.getElementById('pincode').value.trim() || '——';
+    const sqft = document.getElementById('sqft').value.trim();
+    
+    lastSummaryText = `CLUBICLES F11 Partner Summary\n\nSPOC: ${spoc}\nEntity: ${owner}\nPhone: ${contact}\nEmail: ${email}\nLocation: ${locality} ${pin}\nSq ft: ${sqft || 'Not entered'}`;
+
+    const waText = encodeURIComponent(`Hi Bharath! Here is my CLUBICLES F11 application summary:\n\n${lastSummaryText}`);
+    document.getElementById('waBtn').href = `https://wa.me/916292306090?text=${waText}`;
+
+    document.getElementById('generatedSummary').innerHTML = `
+      <h3>Your partner summary</h3>
+      <div class="summary-line"><span>SPOC</span><span>${spoc}</span></div>
+      <div class="summary-line"><span>Entity</span><span>${owner}</span></div>
+      <div class="summary-line"><span>Phone</span><span>${contact}</span></div>
+      <div class="summary-line"><span>Email</span><span>${email}</span></div>
+      <div class="summary-line"><span>Location</span><span>${locality} · ${pin}</span></div>
+      <div class="summary-line"><span>Sq ft</span><span>${sqft || 'Not entered'}</span></div>
+    `;
+    document.getElementById('shareBox').style.display = 'block';
+  });
+
+  function copySummary() {
+    navigator.clipboard.writeText(lastSummaryText).then(() => {
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = '✓ Copied!';
+      setTimeout(() => btn.textContent = '📋 Copy', 2000);
+    });
+  }
+
+  document.getElementById('clearForm').addEventListener('click', () => {
+    setTimeout(() => {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      document.getElementById('rmFill').style.width = '0%';
+      document.getElementById('rmScore').textContent = '0 / 6';
+    }, 0);
+  });
+</script>
+</body>
+</html>
